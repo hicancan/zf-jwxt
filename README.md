@@ -38,9 +38,11 @@ zf-jwxt jwglxt raw             -base … -path '/xtgl/comm_cxZydmPaged.html' -al
 ```
 
 Named commands: `term`, `dict -kind …`, `profile`, `curriculum`, `exec-plan`, `schedule`, `class-schedules`,
-`class-timetable`, `periods`, `weekly-schedule`, `rooms`, `free-rooms`, `grades`, `credit-stats`, `exams`,
+`class-timetable`, `periods`, `weekly-schedule`, `rooms`, `room-filters`, `room-subcategories`, `free-rooms`, `grades`, `credit-stats`, `exams`,
 `unscheduled-exams`, `enrollments`, `selected-courses`, `textbooks`, `evaluations`. `raw` asks any endpoint; `-param
 key=value` adds request fields, `-all` follows every page.
+
+`room-filters` reads the campus, category, subcategory and building selectors actually offered by the signed-in free-room form. `room-subcategories -param cdlb_id=…` reads the same dependent dictionary as that form; an empty list is a valid response. Neither the controls nor `rooms` contain a comprehensive venue directory. Use `rooms -page … -limit … -param …` for a page of availability observations.
 
 **Batch**: many requests on one session. Each line on stdin is a request, each line on stdout its answer, tagged with
 the request's `id`:

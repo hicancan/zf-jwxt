@@ -274,7 +274,7 @@ func (r jwglxtRequest) term() (jwglxt.Term, error) {
 	return jwglxt.ParseTerm(r.Term)
 }
 
-const jwglxtCommands = "term|dict|profile|curriculum|exec-plan|schedule|class-schedules|class-timetable|periods|weekly-schedule|rooms|free-rooms|grades|credit-stats|exams|unscheduled-exams|enrollments|selected-courses|textbooks|evaluations|raw|batch"
+const jwglxtCommands = "term|dict|profile|curriculum|exec-plan|schedule|class-schedules|class-timetable|periods|weekly-schedule|rooms|room-filters|room-subcategories|free-rooms|grades|credit-stats|exams|unscheduled-exams|enrollments|selected-courses|textbooks|evaluations|raw|batch"
 
 // runJwglxt answers one request on a signed-in client.
 func runJwglxt(ctx context.Context, c *jwglxt.Client, r jwglxtRequest) (any, error) {
@@ -330,6 +330,10 @@ func runJwglxt(ctx context.Context, c *jwglxt.Client, r jwglxtRequest) (any, err
 		return c.Periods(ctx, t)
 	case "weekly-schedule":
 		return c.WeeklySchedule(ctx, t, pv)
+	case "room-filters":
+		return c.RoomFilters(ctx)
+	case "room-subcategories":
+		return c.RoomSubcategories(ctx, pv.Get("cdlb_id"))
 	case "rooms":
 		return c.RoomsQuery(ctx, pv, limit, page)
 	case "free-rooms":
