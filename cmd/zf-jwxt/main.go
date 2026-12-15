@@ -274,7 +274,7 @@ func (r jwglxtRequest) term() (jwglxt.Term, error) {
 	return jwglxt.ParseTerm(r.Term)
 }
 
-const jwglxtCommands = "term|dict|profile|curriculum|exec-plan|schedule|class-schedules|class-timetable|periods|weekly-schedule|rooms|room-filters|room-subcategories|free-rooms|grades|credit-stats|exams|unscheduled-exams|enrollments|selected-courses|textbooks|evaluations|raw|batch"
+const jwglxtCommands = "term|dict|profile|curriculum|exec-plan|schedule|class-schedules|class-timetable|periods|weekly-schedule|rooms|room-filters|room-subcategories|free-rooms|grades|credit-stats|exams|exam-courses|enrollments|selected-courses|textbooks|evaluations|raw|batch"
 
 // runJwglxt answers one request on a signed-in client.
 func runJwglxt(ctx context.Context, c *jwglxt.Client, r jwglxtRequest) (any, error) {
@@ -347,8 +347,8 @@ func runJwglxt(ctx context.Context, c *jwglxt.Client, r jwglxtRequest) (any, err
 		return c.CreditStats(ctx, pv)
 	case "exams":
 		return c.Exams(ctx, t, pv, limit, page)
-	case "unscheduled-exams":
-		return c.UnscheduledExams(ctx, t, pv, limit, page)
+	case "exam-courses":
+		return c.ExamCourses(ctx, t, pv, limit, page)
 	case "enrollments":
 		return c.Enrollments(ctx, t, pv, limit, page)
 	case "selected-courses":

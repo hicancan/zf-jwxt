@@ -39,8 +39,13 @@ zf-jwxt jwglxt raw             -base … -path '/xtgl/comm_cxZydmPaged.html' -al
 
 Named commands: `term`, `dict -kind …`, `profile`, `curriculum`, `exec-plan`, `schedule`, `class-schedules`,
 `class-timetable`, `periods`, `weekly-schedule`, `rooms`, `room-filters`, `room-subcategories`, `free-rooms`, `grades`, `credit-stats`, `exams`,
-`unscheduled-exams`, `enrollments`, `selected-courses`, `textbooks`, `evaluations`. `raw` asks any endpoint; `-param
+`exam-courses`, `enrollments`, `selected-courses`, `textbooks`, `evaluations`. `raw` asks any endpoint; `-param
 key=value` adds request fields, `-all` follows every page.
+
+`exams` reads personal sittings. `exam-courses` returns the separate course list
+from `kscx_cxWpkskcList`. A teaching group can appear in both responses for
+the same exam session. Keep each response in its original scope. A course row
+alone establishes neither a sitting nor the absence of one.
 
 `room-filters` reads the campus, category, subcategory and building selectors actually offered by the signed-in free-room form. `room-subcategories -param cdlb_id=…` reads the same dependent dictionary as that form; an empty list is a valid response. Neither the controls nor `rooms` contain a comprehensive venue directory. Use `rooms -page … -limit … -param …` for a page of availability observations.
 
